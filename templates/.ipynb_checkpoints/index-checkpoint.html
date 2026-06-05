@@ -1,0 +1,23 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Productivity Predictor</title>
+</head>
+<body>
+    <h2>Student Productivity Predictor</h2>
+
+    <form action="/predict" method="post">
+        Study Hours: <input type="number" step="0.1" name="study_hours"><br><br>
+        Break Time: <input type="number" step="0.1" name="break_time"><br><br>
+        Noise Level: <input type="number" step="0.1" name="noise_level"><br><br>
+        Lighting Quality: <input type="number" step="0.1" name="lighting_quality"><br><br>
+        Distractions: <input type="number" step="0.1" name="distractions"><br><br>
+
+        <button type="submit">Predict</button>
+    </form>
+
+    {% if prediction %}
+        <h3>Predicted Productivity: {{ prediction }}</h3>
+    {% endif %}
+</body>
+</html>
